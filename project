@@ -1,0 +1,165 @@
+print('Добро пожаловать в чат-бот для подготовки к ОГЭ! Пожалуйста, выберите предмет. Для выбора другого предмета перезагрузите чат-бот. (На данный момент доступны: "Информатика", "Математика", "Русский язык")')
+subject = input('Введите имя предмета:')
+information = 0
+russian = 0
+math = 0
+if subject == "Информатика":
+    information = 1
+    russian = 0
+    math = 0
+elif subject == "Математика":
+    information = 0
+    russian = 0
+    math = 1
+elif subject == "Русский язык":
+    information = 0
+    russian = 1
+    math = 0
+else:
+    print('Некорректное имя предмета. Перезапустите чат-бот, чтобы продолжить работу.')
+if math == 1:
+    print('Вы выбрали математику. Пожалуйста, выберите тип задач.')
+    typemath = input('Введите тип задач (теоретические/практические)')
+    if typemath == 'теоретические':
+        print('Вы выбрали теоретические задания. Выберите номер задания.')
+        nummaththeory = input('Введите номер задания (7/11/19/теоретический материал)')
+        if nummaththeory == '7':
+            print('прямые каардинати')
+        if nummaththeory == '11':
+            print('уф функци')
+        if nummaththeory == '19':
+            print('джомирти даш')
+        if nummaththeory == 'теоретический материал':
+            print('theoryofeverything')
+    if typemath == 'практические':
+        print('Вы выбрали практические задания. Выберите номер задания.')
+        nummathpractice = input('Введите номер задания (1-5/6/9/10/12/14/20)')
+        if nummathpractice == '1-5':
+            print('startstuff')
+        if nummathpractice == '6':
+            print('easyexpresso')
+        if nummathpractice == '9':
+            print('discrimination')
+        if nummathpractice == '10':
+            print('theory')
+        if nummathpractice == '12':
+            print("formula")
+        if nummathpractice == '14':
+            print('geoprog')
+        if nummathpractice == '20':
+            print('hardequation')
+        else:
+            print('Некорректный номер задания. Перезапустите чат-бот, чтобы продолжить работу.')
+
+def convert_base(number_str, from_base, to_base):
+    decimal_number = int(number_str, from_base)
+    if decimal_number == 0:
+        return "0"
+    digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    new_number = ""
+    while decimal_number > 0:
+        new_number = digits[decimal_number % to_base] + new_number
+        decimal_number //= to_base
+    return new_number
+
+if information == 1:
+        print('Вы выбрали информатику. Пожалуйста, выберите номер задания.')
+        typeinf = input('Введите номер задания (1/3/5/6/7/10/16/теоретический материал)')
+        if typeinf == '1':
+            print('Это задание на количественные параметры информационных обьектов и знание базовых единиц измерения.')
+            print('В кодировке КОИ-8 каждый символ кодируется 16 битами. Было вычеркнуто одно слово, также был убран лишний пробел и запятая. Найдите длину слова, если размер нового предложения оказался на x байтов меньше, чем размер исходного предложения. Затем проверьте себя с помощью программы.')
+            loss = int(input('Введите значение x: (на сколько байтов уменьшился размер предложения)'))
+            print((loss//2)-2)
+        elif typeinf == '3':
+            print('Это задание на понимание логических выражений.')
+            print('Выберите вариант задания.')
+            var = int(input('Введите номер желаемого варианта... (1/2/3)'))
+            if var == 1:
+                print('НЕ (X < 2) И (X < 5), наименьшее целое число х для которого истинно это высказывание.')
+                ans3inf2 = input('Введите ответ...') 
+                for x in range(1, 100):
+                    if not(x < 2) and (x < 5):
+                        print('Правильный ответ:', x)
+                        break
+            if var == 2:
+                print('Количество натуральных чисел, для которых истинно высказывание: НЕ (Число > 15) И НЕ (Число четное)')
+                ans3inf2 = input('Введите ответ...')
+                count = 0
+                for x in range(1, 16):
+                    if not (x > 15) and not (x % 2 == 0):
+                        count += 1 
+                print("Правильный ответ:", count)
+            if var == 3:
+                print('НЕ (X <= 15) И (X < 20), наибольшее целое число х для которого истинно это высказывание.')
+                ans3inf1 = input('Введите ответ...')
+                for x in range(100, 0, -1): 
+                    if not(x <= 15) and (x < 20):
+                        print("Правильный ответ:", x)
+                        break
+        elif typeinf == '5':
+            print('p')
+        elif typeinf == '6':
+            print('Это задание на анализ программы на одном из языков программирования. Поскольку этот чат-бот создан в Python, то и язык программирования тоже будет Python.')
+            print('s = int(input()') 
+            print('t = int(input()')
+            print('if (s + A) < 9 and (t + A) > 9:')
+            print('    print("YES")')
+            print('else:')
+            print('    print("NO")')
+            print('Проанализируйте данную программу. Затем найдите А. У вас будет 5 возможностей написать значения s и t, после чего вы должны будете дать ответ.')
+            for i in range(5):
+                A = 4
+                s = int(input('Введите значение s:'))
+                t = int(input('Введите значение t:'))
+                if (s + A) < 9 and (t + A) > 9:
+                    print("YES")
+                else:
+                    print("NO")
+            answer6inf = int(input('Введите значение А:'))
+            if answer6inf == 4:
+                print('Ответ верный!')
+            else:
+                print('Ответ неверный!')
+        elif typeinf == '7':
+            print('Это задание на знание формата адресации в Интернете. Вы можете воспользоваться теоретическими материалами и затем решить одну из трёх предложенных задач.')
+            inf7num = int(input('Введите номер задачи (1-3):'))
+            if inf7num == 1:
+                print('Доступ к файлу doc.htm, находящемуся на сервере site.com, осуществляется по протоколу http. Запишите полный адрес файла.')
+                inf71ans = input('Введите ответ...')
+                if inf71ans == "http://site.com/doc.htm":
+                    print('Ответ верный!')
+                else:
+                    print('Ответ неверный!')
+            elif inf7num == 2:
+                print('Доступ к файлу hello.jpg, находящемуся на сервере home.info, осуществляется по протоколу ftp. Запишите последовательностьбукв, кодирующую адрес указанного файла в сети Интернет.')
+                print('А)   info Б) :// В) home. Г) / Д) hello Е) ftp Ж) .jpg')
+                inf72ans = input('Введите ответ... (без пробелов, заглавные буквы)')
+                if inf72ans == "ЕБВАГДЖ":
+                    print('Ответ верный!')
+                else:
+                    print('Ответ неверный!')
+            elif inf7num == 3:
+                print('Доступ к файлу pas.cpp, находящемуся на сервере com.edu, осуществляется по протоколу ftp. Запишите в ответе последовательность цифр, кодирующую адрес указанного файла в сети Интернет.')
+                print('1) com 2) .edu 3) pas 4) .cpp 5) / 6) :// 7) ftp')
+                inf73ans = input('Введите ответ...')
+                if inf73ans == "7612534":
+                    print('Ответ верный!')
+                else:
+                    print('Ответ неверный!')
+            else: 
+                print('Некорректный номер задачи.')
+        elif typeinf == '10':
+            numbase = 0
+            print('Это задание на системы счисления. Вы можете выполнить данное задание самостоятельно, затем ввести данные и проверить ваш ответ.')
+            while numbase != 'stop':
+                numbase = input("Введите число, которое вы хотите перевести (stop = остановить): ")
+                while numbase != 'stop':
+                    f_base = int(input("Введите начальную систему счисления: (максимум - 36, минимум - 2) "))
+                    s_base = int(input("Введите конечную систему счисления: (максимум - 36, минимум - 2) "))
+                    print("Результат:", convert_base(numbase, f_base, s_base),)
+        elif typeinf == '16':
+            print('p')
+        elif typeinf == 'теоретический материал':
+            print('p')
+        else:
+            print('Некорректный номер задания. Перезапустите чат-бот, чтобы продолжить работу.')
